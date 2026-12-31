@@ -2,7 +2,7 @@ var FILES={home:'index.html',checkin:'CheckIn.html',checkout:'CheckOut.html',inf
 var LABEL={home:'Accueil',checkin:'Check-in',parking:'Parking',infos:'Équipements',regles:'Règles',checkout:'Check-out',galerie:'Galerie',reserver:'Réserver'};
 /* Même menu sur toutes les pages, dans l'ordre du séjour */
 var ORDER=['home','checkin','parking','infos','regles','checkout','galerie','reserver'];
-var LOGO='<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#8A6D47"/><circle cx="30" cy="13" r="5.5" fill="#EAD9BC"/><rect x="10" y="5" width="11" height="24" rx="1" fill="#F9F7F2"/><g fill="#8A6D47"><rect x="12.5" y="8" width="2.2" height="2.2"/><rect x="16.3" y="8" width="2.2" height="2.2"/><rect x="12.5" y="12.5" width="2.2" height="2.2"/><rect x="16.3" y="12.5" width="2.2" height="2.2"/><rect x="12.5" y="17" width="2.2" height="2.2"/><rect x="16.3" y="17" width="2.2" height="2.2"/><rect x="12.5" y="21.5" width="2.2" height="2.2"/><rect x="16.3" y="21.5" width="2.2" height="2.2"/></g><path d="M5 31.5q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#F9F7F2" stroke-width="1.8" stroke-linecap="round"/><path d="M5 36q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#F9F7F2" stroke-width="1.8" stroke-linecap="round"/></svg>';
+var LOGO='<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#C08B52"/><path d="M13 23V9h14v14M17 13h6M17 17h6" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 27q4.5-4 9 0t9 0 9 0M7 33q4.5-4 9 0t9 0 9 0" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>';
 var page=document.body.getAttribute('data-page');
 document.getElementById('hd').innerHTML='<div class="bar"><a class="brand" href="index.html">'+LOGO+'<span>Le 13e<i>.</i> Carry-le-Rouet</span></a><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Navigation">'+ORDER.map(function(k){return '<a href="'+FILES[k]+'"'+(k===page?' class="on" aria-current="page"':'')+'>'+LABEL[k]+'</a>'}).join('')+'<a href="index.html#contact">Contact</a></nav></div>';
 document.getElementById('burger').addEventListener('click',function(){var o=document.getElementById('nav').classList.toggle('open');this.setAttribute('aria-expanded',o)});
@@ -98,15 +98,6 @@ if(gal){
     });
   })(0);
 });
-
-/* Barre du haut : disparaît quand on descend, réapparaît quand on remonte */
-var lastY=window.scrollY,hdEl=document.getElementById('hd');
-window.addEventListener('scroll',function(){
-  var y=window.scrollY;
-  if(y>lastY&&y>80){hdEl.classList.add('hide')}
-  else if(y<lastY){hdEl.classList.remove('hide')}
-  lastY=y;
-},{passive:true});
 
 
 /* Formulaire « Nous écrire » : ouvre la messagerie avec le message prérempli */
