@@ -137,6 +137,39 @@ if(calEl){
   var fr=function(k){var p=k.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
   var between=function(a,b){var d=new Date(a+'T12:00:00'),e=new Date(b+'T12:00:00');for(;d<e;d.setDate(d.getDate()+1)){if(busy[iso(d.getFullYear(),d.getMonth(),d.getDate())])return true}return false};
   var inA=document.getElementById('arr'),inD=document.getElementById('dep'),sum=document.getElementById('calsum');
+  var estimate=document.getElementById('price-estimate'),totalEl=document.getElementById('price-total'),detailEl=document.getElementById('price-detail'),warningEl=document.getElementById('price-warning');
+  function euros(n){return n.toLocaleString('fr-FR')+' €'}
+  function rateFor(k){
+    var d=new Date(k+'T12:00:00'),m=d.getMonth()+1,day=d.getDate();
+    if(m===7||m===8){return{price:150,label:'Haute saison',min:5}}
+    if(m===2||(m>=4&&m<=6)||m===9||m===10||(m===12&&day>=20)||(m===1&&day<=2)){return{price:125,label:'Moyenne saison',min:3}}
+    return{price:100,label:'Basse saison',min:2};
+  }
+  function clearEstimate(){
+    estimate.hidden=true;totalEl.textContent='';detailEl.textContent='';warningEl.hidden=true;warningEl.textContent='';
+  }
+  function showEstimate(){
+    var start=new Date(A+'T12:00:00'),end=new Date(B+'T12:00:00'),d=new Date(start),nights=Math.round((end-start)/864e5),total=0,min=0,groups={},order=[];
+    for(;d<end;d.setDate(d.getDate()+1)){
+      var k=iso(d.getFullYear(),d.getMonth(),d.getDate()),r=rateFor(k),key=r.label+'-'+r.price;
+      total+=r.price;min=Math.max(min,r.min);
+      if(!groups[key]){groups[key]={nights:0,price:r.price,label:r.label};order.push(key)}
+      groups[key].nights++;
+    }
+    totalEl.textContent=euros(total);
+    detailEl.textContent=order.map(function(key){var g=groups[key];return g.nights+' nuit'+(g.nights>1?'s':'')+' × '+euros(g.price)+' ('+g.label+')'}).join(' · ');
+    warningEl.hidden=nights>=min;
+    warningEl.textContent=nights<min?'Séjour minimum : '+min+' nuits pour cette période.':'';
+    estimate.hidden=false;
+    return nights;
+  }
+  function updateSummary(){
+    if(A&&B){var n=showEstimate();sum.textContent='Du '+fr(A)+' au '+fr(B)+' : '+n+' nuit'+(n>1?'s':'')+'.'}
+    else{
+      clearEstimate();
+      sum.textContent=A?'Arrivée le '+fr(A)+'. Choisissez maintenant la date de départ.':'Cliquez sur une date d’arrivée puis sur une date de départ.';
+    }
+  }
   function month(y,m){
     var first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
     var h='<div class="cm"><h4>'+MN[m]+' '+y+'</h4><div class="cg">'+['L','M','M','J','V','S','D'].map(function(x){return'<span class="dw">'+x+'</span>'}).join('');
@@ -160,11 +193,10 @@ if(calEl){
   }
   function pick(k){
     if(!A||B){ if(busy[k])return; A=k;B=null }
-    else if(k>A){ if(between(A,k)){sum.textContent='Cette période contient des dates déjà occupées.';return} B=k }
+    else if(k>A){ if(between(A,k)){sum.textContent='Cette période contient des dates déjà occupées.';clearEstimate();return} B=k }
     else { if(busy[k])return; A=k }
     inA.value=A||'';inD.value=B||'';
-    if(A&&B){var n=Math.round((new Date(B+'T12:00:00')-new Date(A+'T12:00:00'))/864e5);sum.textContent='Du '+fr(A)+' au '+fr(B)+' : '+n+' nuit'+(n>1?'s':'')+'.'}
-    else{sum.textContent='Arrivée le '+fr(A)+'. Choisissez maintenant la date de départ.'}
+    updateSummary();
     draw();
   }
   draw();
@@ -200,7 +232,13 @@ if(calEl){
   tryLoad(0);
 
   function fromInputs(){
-    if(inA.value&&inD.value&&inD.value>inA.value&&!between(inA.value,inD.value)){A=inA.value;B=inD.value;sum.textContent='Du '+fr(A)+' au '+fr(B)+'.';draw()}
+    var a=inA.value,d=inD.value;
+    if(a&&d&&d>a&&!between(a,d)){A=a;B=d;updateSummary();draw();return}
+    A=a||null;B=null;
+    if(a&&d&&d<=a){sum.textContent='La date de départ doit être après la date d’arrivée.';clearEstimate()}
+    else if(a&&d&&between(a,d)){sum.textContent='Cette période contient des dates déjà occupées.';clearEstimate()}
+    else{updateSummary()}
+    draw();
   }
   inA.addEventListener('change',fromInputs);inD.addEventListener('change',fromInputs);
 }
