@@ -28,7 +28,10 @@ body[data-page="home"] .wrap{padding-top:2.2rem}
 .band.hero-band{position:relative;max-width:1120px;margin:2.2rem auto 0;padding:clamp(4rem,9vw,6.5rem) clamp(1.5rem,5vw,4rem);border-radius:var(--radius);overflow:hidden;text-align:center;color:#fff;background-color:var(--forest);background-size:cover;background-position:center;box-shadow:var(--shadow)}
 .band.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(28,46,36,.9),rgba(28,46,36,.58) 55%,rgba(28,46,36,.42))}
 .band.has-img>*{position:relative}
+.hero-title-line{display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap;margin:0 0 1rem}
 .band.has-img h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;margin:0 0 1rem;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.band.has-img .hero-title-line h1{margin:0}
+.hero-title-line .btn{flex:none}
 .band.has-img .eyebrow,.band.hero-band .eyebrow{color:#f2c98a}
 .band.has-img .sub,.band.hero-band .sub{color:rgba(255,255,255,.9);max-width:680px;margin:0 auto;font-size:1.08rem;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .hero-actions{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
@@ -150,5 +153,6 @@ dialog#formDlg::backdrop{background:rgba(28,46,36,.65);backdrop-filter:blur(3px)
 @media(max-width:1080px){.burger{display:flex}#nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:.25rem;border-top:1px solid rgba(255,255,255,.12);margin-top:.4rem;padding-top:.6rem}#nav.open{display:flex}#nav a{padding:.65rem 1rem;font-size:.95rem}#nav a.on{box-shadow:none}}
 @media(max-width:800px){.cards,.three{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cms{grid-template-columns:1fr;gap:1.5rem}.band.hero-band{margin:1.2rem 1rem 0}.band:not(.hero-band){margin-top:1.6rem}}
 @media(max-width:700px){.mosaic{grid-template-columns:1fr;grid-template-rows:none;height:auto}.mosaic .m1{grid-row:auto}.mosaic .ph,.mosaic .done{aspect-ratio:4/3;height:auto}.amen{grid-template-columns:1fr 1fr}.row,#contactForm .row{grid-template-columns:1fr;gap:0}.book{padding:1.5rem}.plat{padding:1.5rem}}
+@media(max-width:700px){.hero-title-line{flex-direction:column;gap:1rem}}
 @media(max-width:560px){.cards,.three,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.card{padding:1.2rem}.brand{font-size:1.1rem}.brand svg{width:34px;height:34px}.band.hero-band{padding:3.5rem 1.25rem}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{text-align:center}#contactForm{padding:1.3rem}.book{align-items:flex-start;flex-direction:column}.book .btn{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
