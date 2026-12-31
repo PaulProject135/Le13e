@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#C08B52"/>
-  <text x="32" y="35" font-family="'Segoe UI',Arial,sans-serif" font-size="25" font-weight="800" fill="#FFFFFF" text-anchor="middle">13e</text>
-  <path d="M10 45q5.5-4 11 0t11 0 11 0 11 0" fill="none" stroke="#F2C98A" stroke-width="2.8" stroke-linecap="round"/>
-  <path d="M10 53q5.5-4 11 0t11 0 11 0 11 0" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="#C7B08A"/>
+  <text x="32" y="35" font-family="'Segoe UI',Arial,sans-serif" font-size="25" font-weight="800" fill="#40372F" text-anchor="middle">13e</text>
+  <path d="M10 45q5.5-4 11 0t11 0 11 0 11 0" fill="none" stroke="#8A6A45" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M10 53q5.5-4 11 0t11 0 11 0 11 0" fill="none" stroke="#40372F" stroke-width="2.8" stroke-linecap="round"/>
 </svg>
